@@ -20,3 +20,19 @@ This is a Next.js 16 project using the App Router with React 19, TypeScript, and
 **Styling:** Tailwind CSS 4 via PostCSS plugin. Global styles in `app/globals.css`.
 
 **Fonts:** Geist and Geist Mono loaded via `next/font/google`, exposed as CSS variables `--font-geist-sans` and `--font-geist-mono`.
+
+## Authentication
+
+Uses Clerk (`@clerk/nextjs`) for authentication.
+
+**Key files:**
+- `proxy.ts` - Clerk middleware using `clerkMiddleware()` from `@clerk/nextjs/server`
+- `app/layout.tsx` - Wraps app with `<ClerkProvider>`, includes auth UI components in header
+
+**Environment variables** (in `.env.local`):
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+- `CLERK_SECRET_KEY`
+
+**Clerk components:** `<SignInButton>`, `<SignUpButton>`, `<UserButton>`, `<SignedIn>`, `<SignedOut>`
+
+**Server-side auth:** Use `auth()` from `@clerk/nextjs/server` with async/await.
